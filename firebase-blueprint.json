@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and synced preferences stored under users/{userId}.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name (1-100 chars)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional email address from Google Sign-In."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo HTTPS URL."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["bn", "en"],
+          "description": "Preferred UI and default AI response language."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["dark", "light", "system"],
+          "description": "Selected visual theme."
+        },
+        "voiceLanguage": {
+          "type": "string",
+          "enum": ["bn-BD", "en-US"],
+          "description": "Preferred SpeechRecognizer and TTS locale."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "language", "themeMode", "voiceLanguage", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A single AI conversation thread owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the conversation owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title (1-120 chars)."
+        },
+        "toolType": {
+          "type": "string",
+          "enum": ["chat", "voice", "image", "pdf", "writing"],
+          "description": "Originating Bondhu AI feature mode."
+        },
+        "preview": {
+          "type": "string",
+          "description": "Short preview snippet of the latest message (0-300 chars)."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "toolType", "preview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a user conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the message owner."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message author role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text content (1-30000 chars)."
+        },
+        "hasAttachment": {
+          "type": "boolean",
+          "description": "Whether the user message included a transient image or PDF attachment."
+        },
+        "attachmentLabel": {
+          "type": "string",
+          "description": "Short label describing the transient attachment (no raw file stored)."
+        },
+        "errorFlag": {
+          "type": "boolean",
+          "description": "True if this assistant entry represents a failed generation attempt."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "role", "content", "hasAttachment", "errorFlag", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "User-submitted report for a problematic AI response.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the reporting user."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Associated conversation identifier if available."
+        },
+        "messageSnippet": {
+          "type": "string",
+          "description": "Excerpt of the reported AI response (1-2000 chars)."
+        },
+        "reason": {
+          "type": "string",
+          "description": "User-provided reason or category for the report (1-500 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "conversationId", "messageSnippet", "reason", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document and preferences."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Owner-only conversation metadata list."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Owner-only messages within a conversation."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Owner-only AI response safety reports."
+    }
+  }
+}

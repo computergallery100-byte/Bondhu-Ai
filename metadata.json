@@ -1,0 +1,6 @@
+{
+  "name": "Bondhu AI",
+  "description": "Your Smart Personal AI Companion in Bengali and English with chat, voice, image understanding, PDF assistant, and AI writing tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

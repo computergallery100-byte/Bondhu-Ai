@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Bondhu AI</string>
+    <string name="tagline">Your Smart Personal AI Companion</string>
+    <string name="tagline_bn">আপনার স্মার্ট পার্সোনাল এআই সঙ্গী</string>
+
+    <!-- Release configuration URLs: Replace empty values with your verified HTTPS legal/support pages before Google Play production launch -->
+    <string name="privacy_policy_url" translatable="false"></string>
+    <string name="terms_of_service_url" translatable="false"></string>
+    <string name="account_deletion_url" translatable="false"></string>
+    <string name="support_email" translatable="false"></string>
+
+    <string name="cd_bondhu_logo">Bondhu AI Logo</string>
+    <string name="cd_ai_orb">Glowing Bondhu AI Orb</string>
+    <string name="cd_send_message">Send message</string>
+    <string name="cd_voice_input">Voice input</string>
+    <string name="cd_attach_image">Attach image</string>
+    <string name="cd_attach_pdf">Attach PDF document</string>
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_new_chat">New conversation</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_copy">Copy</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_regenerate">Regenerate response</string>
+    <string name="cd_stop_generation">Stop generation</string>
+    <string name="cd_speak_response">Read aloud</string>
+    <string name="cd_report_response">Report AI response</string>
+    <string name="cd_profile_avatar">User profile avatar</string>
+    <string name="ai_disclaimer_short">AI-generated response. Bondhu AI can make mistakes—verify important info.</string>
+    <string name="ai_disclaimer_bn">এআই-তৈরি উত্তর। বন্ধু এআই ভুল করতে পারে—গুরুত্বপূর্ণ তথ্য যাচাই করে নিন।</string>
+    <string name="high_stakes_disclaimer">Important: This response is for informational purposes only and is not professional medical, legal, or financial advice. Please consult a qualified specialist.</string>
+</resources>
